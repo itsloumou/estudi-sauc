@@ -19,6 +19,7 @@ html,body{background:var(--rosin);color:var(--alabaster);font-family:'Clash Grot
 .slideshow-overlay{position:absolute;inset:0;background:radial-gradient(circle at center,rgba(30,33,24,.58) 0%,rgba(20,22,16,.86) 100%);z-index:2}
 .hook-container{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:92vw;max-width:1300px;text-align:center;pointer-events:none;z-index:10}
 .hook-primary{font-size:clamp(1.9rem,3.6vw,3.4rem);font-weight:500;letter-spacing:-.025em;line-height:1.10}
+.hook-primary br.m{display:none}
 .caliu-word{font-weight:500}
 .look-it-up{font-family:'Labrada',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0;opacity:.9}
 .hook-secondary{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:95vw;max-width:1400px;text-align:center;font-size:clamp(1.25rem,2.3vw,2.2rem);font-weight:500;letter-spacing:-.015em;line-height:1.15;white-space:nowrap;opacity:0;pointer-events:none;z-index:10}
@@ -37,7 +38,6 @@ html,body{background:var(--rosin);color:var(--alabaster);font-family:'Clash Grot
 footer{display:flex;justify-content:center;width:100%;margin-top:auto;padding-bottom:.5rem}
 .ig-link{color:var(--alabaster);text-decoration:none;font-size:.85rem;opacity:.8;letter-spacing:.02em;transition:opacity .2s}
 .ig-link:hover{opacity:1}
-/* Drawer: no outline, no shadow */
 .dossier-panel{position:fixed;top:0;right:0;bottom:0;width:min(740px,100vw);background:var(--card-surface);border:none;box-shadow:none;outline:none;z-index:100;transform:translateX(100%);transition:transform .45s cubic-bezier(.16,1,.3,1);overflow-y:auto;padding:4.5rem 3.5rem;display:flex;flex-direction:column}
 .dossier-panel.open{transform:translateX(0)}
 .dossier-backdrop{position:fixed;inset:0;background:rgba(20,22,17,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .35s ease;z-index:95}
@@ -63,6 +63,9 @@ footer{display:flex;justify-content:center;width:100%;margin-top:auto;padding-bo
 @media(max-width:900px){
 .viewport{padding:2rem 1.5rem}
 .mid-line-stage{left:1.5rem;right:1.5rem;flex-direction:column;justify-content:center;gap:1rem}
+.hook-primary{font-size:clamp(1rem,5vw,1.9rem);white-space:nowrap}
+.hook-primary br.m{display:inline}
+.hook-primary br.d{display:none}
 .hook-secondary{white-space:normal}
 .center-pill-wrapper,.right-pill-wrapper{position:static;transform:none}
 .drawing-wire{display:none!important}
@@ -85,7 +88,7 @@ footer{display:flex;justify-content:center;width:100%;margin-top:auto;padding-bo
 <div class="slide" style="background-image:url('assets/slides/slide_13.jpg')"></div>
 <div class="slideshow-overlay"></div></div>
 <div class="viewport"><header></header>
-<div class="hook-container" id="hookWrap1"><div class="hook-primary">we turn cultural tensions into spaces,<br>conversations and <span class="caliu-word">“caliu”</span> <span class="look-it-up">(look it up)</span></div></div>
+<div class="hook-container" id="hookWrap1"><div class="hook-primary">we turn cultural tensions into<br class="m"> spaces,<br class="d"> conversations and <span class="caliu-word">“caliu”</span><br class="m"> <span class="look-it-up">(look it up)</span></div></div>
 <div class="hook-secondary" id="hookSecondary"><span class="hook-part-1" id="hookPart1">a creative laboratory born in Barcelona,</span> <span class="hook-part-2" id="hookPart2">running experiments globally</span></div>
 <div class="mid-line-stage" id="midLineStage">
 <div class="center-pill-wrapper interactive" id="centerPillWrap"><button class="pill-btn" id="openDossierBtn">punk. play. belong</button></div>
@@ -293,7 +296,7 @@ const slides=document.querySelectorAll('.slide');let cur=0;
 setInterval(()=>{slides[cur].classList.remove('active');cur=(cur+1)%slides.length;slides[cur].classList.add('active')},2200);
 function wire(){if(innerWidth<=900)return{startX:0,fullWidth:0};const c=centerPillWrap.getBoundingClientRect(),r=rightPillWrap.getBoundingClientRect(),s=midLineStage.getBoundingClientRect();return{startX:c.right-s.left,fullWidth:Math.max(r.left-c.right,0)}}
 function onScroll(){
-const max=document.documentElement.scrollHeight-innerHeight,p=Math.min(Math.max(scrollY/max,0),1),m=innerWidth<=900,cl=(v)=>Math.min(Math.max(v,0),1);
+const max=document.documentElement.scrollHeight-innerHeight,p=Math.min(Math.max(scrollY/max,0),1),m=innerWidth<=900,cl=v=>Math.min(Math.max(v,0),1);
 scrollCue.style.opacity=p>.02?'0':'.45';
 const hide=(...e)=>e.forEach(x=>x.style.opacity='0');
 if(p<.14){hookWrap1.style.display='block';hookSecondary.style.display='none';const q=p/.14;hookWrap1.style.opacity=q<.65?1:Math.max(1-(q-.65)/.35,0);hide(logoElement,centerPillWrap,rightPillWrap,drawingWire,show)}
